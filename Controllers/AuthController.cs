@@ -89,6 +89,16 @@ namespace JwtRefreshToken.Controllers
             if (string.IsNullOrEmpty(refreshToken))
                 return BadRequest(new { message = "Refresh token is required" });
 
+            // URL decode the refresh token (it might be encoded in either source)
+            try
+            {
+                refreshToken = Uri.UnescapeDataString(refreshToken);
+            }
+            catch
+            {
+                // If decoding fails, use the original token (it wasn't URL encoded)
+            }
+
             var ipAddress = GetIpAddress();
             var response = await _userService.RefreshTokenAsync(refreshToken, ipAddress);
 
@@ -124,6 +134,16 @@ namespace JwtRefreshToken.Controllers
             if (string.IsNullOrEmpty(refreshToken))
                 return BadRequest(new { message = "Refresh token is required" });
 
+            // URL decode the refresh token (it might be encoded in either source)
+            try
+            {
+                refreshToken = Uri.UnescapeDataString(refreshToken);
+            }
+            catch
+            {
+                // If decoding fails, use the original token (it wasn't URL encoded)
+            }
+
             var ipAddress = GetIpAddress();
             var result = await _userService.RevokeTokenAsync(refreshToken, ipAddress);
 
@@ -147,6 +167,8 @@ namespace JwtRefreshToken.Controllers
 
             if (!string.IsNullOrEmpty(refreshToken))
             {
+                // URL decode the refresh token
+                refreshToken = Uri.UnescapeDataString(refreshToken);
                 var ipAddress = GetIpAddress();
                 await _userService.RevokeTokenAsync(refreshToken, ipAddress);
             }

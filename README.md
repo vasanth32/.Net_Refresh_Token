@@ -89,6 +89,8 @@ Authenticate with email and password.
 }
 ```
 
+
+
 #### POST `/api/auth/refresh-token`
 Get a new JWT token using refresh token.
 
